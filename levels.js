@@ -255,6 +255,8 @@
   });
   /* fases com jogadas demais: reduz o excesso (acima de 40), sem mexer nas fases de Troll */
   FASES.forEach(f => { if (!f.troll && f.moves > 40) f.moves = 40 + Math.round((f.moves - 40) * .45); });
+  /* Mais desafio: menos jogadas. O fator cai de 0,88 (fase 1) até 0,64 (fase 200); as 3 primeiras fases ficam suaves. */
+  FASES.forEach((f, i) => { const k = i < 3 ? .95 : .88 - .24 * (i / 199); f.moves = Math.max(i < 3 ? 15 : 11, Math.round(f.moves * k)); });
   const CAP_EXTRA = EX ? EX.CAP : [];
   const ilhaDe = L => { let i = 0; while (i < INICIO.length - 1 && L >= INICIO[i + 1]) i++; return i; };
   /* acesso unificado: número = fase principal; texto ("B1") = fase especial */
