@@ -375,7 +375,7 @@
     G.fundo = fundo;
     for (const f of G.fogos) { f.r = fundo[f.c]; const y = at(f.r, f.c); if (y) { y.block = { t: 'fogo', hp: 1, max: 1 }; y.lock = 0; } }
     /* celulares que se multiplicam: começam no fundo das colunas; se uma jogada passar sem quebrar nenhum, um deles se copia para uma casa vizinha */
-    if (L.viral) for (const c of L.viral.cols) { const y = at(fundo[c], c); if (y) { y.block = { t: 'viral', hp: 1, max: 1 }; y.lock = 0; } }
+    if (L.viral) for (const c of L.viral.cols) { const y = at(fundo[c], c); if (y) { if (y.block && y.block.t !== 'viral') { const lv = ALL.filter(x => x.on && !x.block && x.r < y.r && x.r >= 2).sort((p, q) => (Math.abs(p.c - y.c) + y.r - p.r) - (Math.abs(q.c - y.c) + y.r - q.r))[0]; if (lv) lv.block = y.block; } y.block = { t: 'viral', hp: 1, max: 1 }; y.lock = 0; } }
     async function espalharViral() {
       if (!G.goals.some(o => o.t === 'viral')) return;
       const quebrou = G.viralQuebrou; G.viralQuebrou = false;
@@ -689,7 +689,7 @@
       }
       G.busy = false;
     };
-    G.desarmar = n => { ALL.forEach(y => { if (y.block && y.block.t === 'bomba') { y.block.cd = Math.max(y.block.cd, 0) < 5 ? 5 : y.block.cd; y.block.cd0 = Math.max(y.block.cd0 || 0, y.block.cd); } }); G.bombaExplodiu = false; G.extraMoves(n); };
+    G.desarmar = n => { ALL.forEach(y => { if (y.block && y.block.t !== 'viral') { y.block.cd = Math.max(y.block.cd, 0) < 5 ? 5 : y.block.cd; y.block.cd0 = Math.max(y.block.cd0 || 0, y.block.cd); } }); G.bombaExplodiu = false; G.extraMoves(n); };
     G.extraMoves = n => { G.moves += n; G.state = 'play'; G.busy = false; H.moves(); H.idle(); };
 
     fillInit();
