@@ -80,7 +80,7 @@ function mostrarCena() {
     $('hQuadro').innerHTML = `<img src="${IMG('cenas/' + c[0])}" alt="">`;
     $('hTexto').textContent = c[1];
   } else {
-    const n = c.quem.length, xs = n === 1 ? [50] : n === 2 ? [24, 76] : [18, 50, 82];
+    const n = c.quem.length, xs = n === 1 ? [50] : n === 2 ? [15, 85] : [13, 50, 87];
     $('hQuadro').innerHTML = `<img src="${IMG('cenarios/' + c.fundo)}" alt="" style="object-fit:cover;filter:blur(14px) brightness(.7);transform:scale(1.1);animation:none">` + `<div class="cenaConv"><img src="${IMG('cenarios/' + c.fundo)}" alt="" style="object-position:center 5%;object-fit:cover">` +
       c.quem.map((q, i) => `<img class="pers ${q === c.q ? 'fala' : ''} ${xs[i] > 50 ? 'vira' : ''}" src="${persSrc(q)}" alt="${NOME_PERS[q]}" style="left:${xs[i]}%;${q === 'trolinho' ? 'height:34%;bottom:46%' : ''}">`).join('') + '</div>';
     $('hTexto').innerHTML = `<span class="quemFala">${NOME_PERS[c.q]}</span>${c.texto}`;

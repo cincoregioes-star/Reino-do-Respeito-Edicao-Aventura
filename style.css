@@ -1111,3 +1111,6 @@ html.u3-painel_modal .card .preInner p[style*="24365f"],html.u3-painel_modal .ca
 @media (max-height:760px){.menuPausa .btn{zoom:.78}.volBox .volLinha{margin-bottom:4px}}
 @media (max-height:760px){.menuPausa{display:flex!important;flex-wrap:wrap;justify-content:center;gap:0 6px}.menuPausa .btn{zoom:.66}.menuPausa .peqAviso{flex-basis:100%}}
 @media (max-height:760px){#mCard .volBox{zoom:.72}#mCard .menuPausa .btn{zoom:.62}}
+
+/* conversas: personagens menores e nas laterais, para não tapar a placa/nome da escola do fundo */
+#historia .quadro .cenaConv .pers{height:38%!important;bottom:-5%!important}
