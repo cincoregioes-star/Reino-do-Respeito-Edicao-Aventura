@@ -77,7 +77,7 @@ function historia(nome, depois) {
 function mostrarCena() {
   const c = hLista[hPos];
   if (Array.isArray(c)) {
-    $('hQuadro').innerHTML = `<img src="${IMG('cenas/' + c[0])}" alt="">`;
+    $('hQuadro').innerHTML = `<img src="${IMG('cenas/' + c[0])}" alt=""${c[2] ? ` style="filter:${c[2]}"` : ''}>`;
     $('hTexto').textContent = c[1];
   } else {
     const n = c.quem.length, xs = n === 1 ? [50] : n === 2 ? [15, 85] : [13, 50, 87];
@@ -234,4 +234,48 @@ for (let i = 1; i < NI; i++) {
                        fala(fundo, [quem, 'leo'], 'leo', `Vamos erguer as construções douradas daqui. Nossa missão: ${cap.objetivo}.`)].concat(antiga);
   CENA_ANTES[L0] = 'dist' + i;
 }
+
+/* ===== Alerta do Troll na rede: a tela do celular com o Troll e as mensagens, a cada 5 fases (5, 10, 15... 195) ===== */
+const ALERTAS = [
+  'O Troll entrou no grupo da turma e começou a mandar risadinhas sobre um colega. Quem não ri também faz diferença: saia da brincadeira e avise um adulto.',
+  'Chegou um print com uma conversa privada. Compartilhar a intimidade dos outros machuca. Não passe adiante e apoie quem foi exposto.',
+  'O Troll criou um apelido e ele já está em todos os comentários. Apelido que humilha não é brincadeira. Responda com respeito ou simplesmente não entre na onda.',
+  'Alguém foi removido do grupo de propósito. Excluir para magoar também é cyberbullying. Convide a pessoa de volta e converse.',
+  'Mensagens de madrugada, cheias de ofensas. Você não precisa responder: guarde as provas, bloqueie e conte para quem você confia.',
+  'O Troll postou uma foto de um colega sem permissão, com legenda maldosa. Não curta, não comente, denuncie e avise a escola.',
+  'Um perfil falso está imitando alguém da turma. Avise a pessoa, não interaja com o perfil e denuncie na plataforma.',
+  'No jogo online, o Troll xinga quem erra. Errar faz parte. Silencie o chat, denuncie e chame um amigo para jogar em paz.',
+  'Alguém pediu a sua senha "só para ajudar". Senha é segredo, nem para o melhor amigo. Troque se já contou e fale com um adulto.',
+  'Um meme humilhando um colega viralizou. Cada compartilhamento aumenta a dor. Seja a pessoa que interrompe a corrente.',
+  'O Troll adora quem reage com raiva. Quando você não alimenta a provocação, ele perde força. Respire, bloqueie e peça apoio.',
+  'Um colega está triste depois de várias mensagens cruéis. Mande uma mensagem gentil: "Estou com você. Quer conversar?"',
+  'Uma enquete maldosa perguntou "quem é o mais estranho da turma". Não vote, não compartilhe e denuncie. Enquete assim é bullying.',
+  'O Troll marcou alguém em uma foto para ridicularizar. Você pode remover a marcação e pedir que apaguem a publicação.',
+  'Chegou um vídeo gravado escondido no vestiário. Filmar e espalhar sem permissão é grave. Não encaminhe e conte a um adulto.',
+  'Uma conversa começou como piada e virou ataque. Se só um lado ri, não é brincadeira. Peça para parar.',
+  'O Troll escreveu em letras gigantes para chamar atenção. Gritar nas redes não deixa ninguém mais certo. Escute antes de responder.',
+  'Um grupo de "fofocas da escola" foi criado. Fofoca vira cyberbullying quando machuca. Saia do grupo e avise a coordenação.',
+  'Alguém foi ameaçado por mensagem. Ameaça não é piada. Faça prints com data, mostre a um adulto e procure ajuda.',
+  'Você viu uma mensagem cruel sobre um colega e ficou em dúvida. Quem presencia também pode agir: apoie a vítima e denuncie.',
+  'O Troll espalhou um boato falso. Antes de repassar, pergunte: é verdade? É gentil? É necessário?',
+  'Um desafio perigoso está circulando nas redes. Coragem de verdade é dizer não e avisar um adulto.',
+  'Mandaram uma foto íntima de alguém. Não abra de novo, não encaminhe e conte a um adulto: espalhar é crime e a culpa nunca é de quem foi exposto.',
+  'O Troll comentou "você é horrível" em uma publicação. Comentário cruel não é opinião. Denuncie, bloqueie e cuide de você.',
+  'Um colega com sotaque diferente virou piada em áudios. Zombar de como alguém fala é preconceito. Mande um áudio de apoio.',
+  'Alguém postou um boato sobre a família de um colega. Famílias são diferentes e todas merecem respeito.',
+  'O Troll se escondeu atrás de um perfil anônimo. Anônimo também deixa rastros: denuncie e mostre as provas a quem pode investigar.',
+  'Um vídeo ao vivo foi usado para humilhar alguém. Se você assistiu, saia e denuncie. Plateia também escolhe um lado.',
+  'Chegou uma corrente dizendo "mande para 10 pessoas ou algo ruim acontece". Isso é manipulação. Corte a corrente.',
+  'O Troll copiou uma mensagem sua para deixar você mal. Guarde os prints originais e converse com um adulto de confiança.',
+  'Ficou fora do grupo e se sentiu sozinho? Isso dói, e não é culpa sua. Converse com alguém e procure outros amigos.',
+  'O Troll criou um grupo só para falar mal de uma professora. Respeito vale para todos, dentro e fora da sala de aula.',
+  'Um colega tirou um print do seu erro e mandou para todo mundo. Errar é humano. Peça para apagarem e mostre que o erro não define ninguém.',
+  'Alguém foi excluído de uma brincadeira online porque "joga mal". Todo mundo começa aprendendo. Convide, ensine e jogue junto.',
+  'O Troll usou a foto de alguém para criar um adesivo ofensivo. Não use, não envie e peça que o apaguem.',
+  'Uma criança contou que sofre ofensas nas redes. Escute sem julgar, acolha e ajude a procurar um adulto. Ninguém precisa enfrentar isso sozinho.',
+  'O Troll quer que a rede vire um lugar frio. Cada mensagem gentil que você manda é um escudo contra ele.',
+  'Você pode denunciar ofensas na própria plataforma e procurar a escola, a família e o Conselho Tutelar. Pedir ajuda é força, e a rede de proteção existe para você.'
+];
+const MATIZES_ALERTA = ['', 'hue-rotate(40deg)', 'hue-rotate(-40deg)', 'hue-rotate(90deg)', 'hue-rotate(160deg) saturate(1.1)', 'hue-rotate(-90deg)'];
+ALERTAS.forEach((t, k) => { CENAS['alerta' + ((k + 1) * 5 - 1)] = [['05-troll-na-rede', 'Alerta do Troll na rede: ' + t, MATIZES_ALERTA[k % MATIZES_ALERTA.length] || null]]; });
 CENAS.tudo = [].concat(CENAS.inicio, CENAS.rei_pedido, CENAS.vizir1, CENAS.vizir2, ...RAVI.map(r => CENAS[r[1]]), CENAS.meio1, ...Array.from({ length: NI - 1 }, (_, k) => CENAS['dist' + (k + 1)]), CENAS.rede, CENAS.virada, CENAS.protecao, CENAS.batalha, CENAS.final, CENAS.parte2, CENAS.batalha2, CENAS.final2);

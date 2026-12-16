@@ -797,6 +797,7 @@ function preFase(L) {
   if (!esp && L === INICIO[i] && !S.caps[i]) { S.caps[i] = 1; guardar(); RREfx.entradaMundo(i, () => preFase(L)); return; }
   if (!esp && L === FINAL1 && !S.cenas.batalha) { historia('batalha', () => preFase(L)); return; }
   if (!esp && L === FINAL2 && !S.cenas.batalha2) { historia('batalha2', () => preFase(L)); return; }
+  if (!esp && CENAS['alerta' + L] && L === S.prog && !S.cenas['alerta' + L]) { historia('alerta' + L, () => preFase(L)); return; }   // Alerta do Troll na rede, a cada 5 fases
   if (!esp && CENA_ANTES[L] && L === S.prog && !S.cenas[CENA_ANTES[L]]) { historia(CENA_ANTES[L], () => preFase(L)); return; }
   const rosto = retratoHtml(F, i, L);
   const metas = F.goals.map(g => `<div class="meta">${iconeMeta(g)}<b>${g.t === 'cor' ? g.n : g.t === 'troll' ? 'Troll' : g.t === 'torre' ? F.torres.length : g.t === 'fogo' ? F.agua.fogos.length : g.t === 'viral' ? F.viral.cols.length : g.t === 'gelo' ? F.obs.join('').split('g').length - 1 : g.t === 'gigante' ? 7 * (F.obs.join('').split('G').length - 1) : g.t === 'carta' ? F.cartas : ''}</b></div>`).join('');

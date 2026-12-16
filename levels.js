@@ -233,14 +233,15 @@
   if (OBD) FASES.forEach((f, i) => { const o = OBD[i]; if (o) { f.obs = o.obs; f.goals = o.goals; f.moves = o.moves; } });
   /* Bombas com contagem regressiva: umas fases com 3 jogadas, outras com 5; algumas fases-prêmio têm uma fileira inteira de bombas.
      [índice da fase (0 = fase 1), jogadas até explodir, posições [linha, coluna] ou fila: linha inteira] */
-  const BOMBAS = [
-    [9, 8, [[5, 3]]], [15, 8, [[5, 4]]], [21, 7, [[5, 3]]], [27, 7, [[5, 4]]], [33, 6, [[5, 3]]],
-    [41, 6], [54, 7], [55, 6], [122, 6], [142, 6], [167, 5],
-    [45, 5, [[5, 1], [5, 6]]], [62, 5, [[4, 2], [4, 5]]], [77, 5, [[5, 3], [5, 4]]], [92, 5, [[5, 2], [3, 5]]], [106, 5, [[4, 3], [6, 4]]],
-    [125, 5, [[5, 1], [5, 6], [3, 3]]], [136, 5, [[5, 2], [5, 5]]], [152, 5, [[4, 1], [4, 6]]], [165, 5, [[5, 3], [6, 5]]], [175, 5, [[5, 2], [5, 5], [3, 3]]], [186, 5, [[5, 1], [5, 6]]],
-    [48, 3, [[5, 4]]], [57, 3, [[5, 3]]], [71, 3, [[5, 4]]], [86, 3, [[5, 3]]], [101, 3, [[5, 4]]], [114, 3, [[5, 3]]], [132, 3, [[5, 4]]], [147, 3, [[5, 3]]], [158, 3, [[5, 4]]], [171, 3, [[5, 3]]], [183, 3, [[5, 4]]],
-    [74, 10, 'fila:5', 150], [124, 10, 'fila:5', 200], [154, 10, 'fila:5', 250], [194, 10, 'fila:5', 300]
-  ];
+  /* Desde a fase 7: uma fase com bomba a cada 3 fases (7, 10, 13...). A dificuldade sobe a cada uma: o pavio encurta (9 jogadas até 3) e aparecem mais bombas. As fases-prêmio (75, 125, 155, 195) têm uma fileira inteira. */
+  const BOMBAS = [];
+  for (let n = 0, i = 6; i < 199; n++, i += 3) {
+    const cd = Math.max(3, 9 - Math.floor(n / 7)), qtd = 1 + Math.floor(n / 16), pos = [];
+    for (let k = 0; k < qtd; k++) pos.push([[5, 4, 6, 3][(n + k) % 4], [3, 4, 2, 5, 1, 6][(n * 2 + k * 3) % 6]]);
+    if (FASES[i] && !FASES[i].obs) FASES[i].obs = Array(8).fill('........');
+    BOMBAS.push([i, cd, pos]);
+  }
+  BOMBAS.push([74, 10, 'fila:5', 150], [124, 10, 'fila:5', 200], [154, 10, 'fila:5', 250], [194, 10, 'fila:5', 300]);
   BOMBAS.forEach(([i, cd, pos, premio]) => {
     const f = FASES[i]; if (!f || !f.obs) return; f.bcd = cd;
     const lista = typeof pos === 'string' ? Array.from({ length: 8 }, (_, c) => [+pos.split(':')[1], c]) : (pos || []);
