@@ -236,7 +236,7 @@
   /* Desde a fase 7: uma fase com bomba a cada 3 fases (7, 10, 13...). A dificuldade sobe a cada uma: o pavio encurta (9 jogadas até 3) e aparecem mais bombas. As fases-prêmio (75, 125, 155, 195) têm uma fileira inteira. */
   const BOMBAS = [];
   for (let n = 0, i = 6; i < 199; n++, i += 3) {
-    const cd = Math.max(3, 9 - Math.floor(n / 7)), qtd = 1 + Math.floor(n / 16), pos = [];
+    const cd = Math.max(3, 9 - Math.floor(n / 7)), qtd = Math.min(5, 1 + Math.floor(n / 4)), pos = [];
     for (let k = 0; k < qtd; k++) pos.push([[5, 4, 6, 3][(n + k) % 4], [3, 4, 2, 5, 1, 6][(n * 2 + k * 3) % 6]]);
     if (FASES[i] && !FASES[i].obs) FASES[i].obs = Array(8).fill('........');
     BOMBAS.push([i, cd, pos]);

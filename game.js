@@ -1033,7 +1033,7 @@ const Hk = {
   moves: () => { hudSujo = true; if (G && G.moves === 5 && G.state === 'play') som('poucas-jogadas'); },
   idle: () => { ultimaAcao = agora(); hintPar = null; },
   trollAttack: () => { const t = document.querySelector('#castelo .vilaoGrande'); if (t) { t.classList.remove('ataque'); void t.offsetWidth; t.classList.add('ataque'); const im = t.querySelector('img'); if (im) { im.src = IMG('personagens/troll-ataque'); setTimeout(() => { if (G && G.state === 'play') im.src = IMG('personagens/troll-corpo'); }, 1400); } } aviso('Fofoca do Troll!'); },
-  end: r => setTimeout(() => r === 'won' ? vitoria() : semJogadas(), 450)
+  end: r => setTimeout(() => r === 'won' ? vitoria() : (G && G.bombaExplodiu ? bombaExplodiu() : semJogadas()), 450)
 };
 let avisoT;
 
@@ -1548,16 +1548,27 @@ function depoisDaVitoria(L, primeira) {
     if (cena) historia(cena, (L === FINAL1 || L === FINAL2) ? certificado : () => anunciarLiberacoes()); else if (!esp && (L === FINAL1 || L === FINAL2) && primeira) certificado(); else anunciarLiberacoes();
   }));
 }
+/* preço em linha própria, para não bater com a arte "+5 jogadas" */
+const ofertaMais = () => `<div class="compra"><small>${IC.moeda(18)} 300 moedas</small><button class="btn laranja" data-a="mais" ${S.moedas < 300 ? 'disabled' : ''}>+5 jogadas</button></div>
+  <div class="compra"><small>${IC.cristal(18)} 10 cristais</small><button class="btn laranja" data-a="maisJ" ${S.cristais < 10 ? 'disabled' : ''}>+5 jogadas</button></div>`;
+function comprarMais(a, aplicar) {
+  if (a === 'mais' && S.moedas >= 300) { S.moedas -= 300; guardar(); renderTopo(); fecharJanela(); aplicar(); }
+  else if (a === 'maisJ' && S.cristais >= 10) { S.cristais -= 10; guardar(); renderTopo(); fecharJanela(); aplicar(); }
+  else if (a === 'desistir') { perderVida(); fecharJanela(); derrota(); }
+}
 function semJogadas() {
   som('derrota');
   const falta = G.goals.filter(g => g.left > 0).map(g => `<div class="meta">${iconeMeta(g)}<b>${g.left}</b></div>`).join('');
   janela(`<p>Faltou pouco! Ainda falta:</p><div class="linhaMetas">${falta}</div>
-    <div class="botoes"><button class="btn laranja" data-a="mais" ${S.moedas < 300 ? 'disabled' : ''}>+5 jogadas · ${IC.moeda(20)} 300</button><button class="btn azul" data-a="maisJ" ${S.cristais < 10 ? 'disabled' : ''}>+5 jogadas · ${IC.cristal(20)} 10</button><button class="btn cinza peq" data-a="desistir">Desistir</button><p class="peqAviso">Desistir faz você perder 1 vida.</p></div>`,
-    { rib: 'Sem jogadas', ribCor: 'roxo', fechar: false, acao: a => {
-      if (a === 'mais' && S.moedas >= 300) { S.moedas -= 300; guardar(); fecharJanela(); G.extraMoves(5); }
-      else if (a === 'maisJ' && S.cristais >= 10) { S.cristais -= 10; guardar(); renderTopo(); fecharJanela(); G.extraMoves(5); }
-      else if (a === 'desistir') { perderVida(); fecharJanela(); derrota(); }
-    } });
+    <div class="botoes">${ofertaMais()}<button class="btn cinza peq" data-a="desistir">Desistir</button><p class="peqAviso">Desistir faz você perder 1 vida.</p></div>`,
+    { rib: 'Sem jogadas', ribCor: 'roxo', fechar: false, acao: a => comprarMais(a, () => G.extraMoves(5)) });
+}
+/* o pavio da bomba acabou: comprar jogadas não adianta se a bomba continuar armada, então a compra também desarma e reinicia o pavio */
+function bombaExplodiu() {
+  const falta = G.goals.filter(g => g.left > 0).map(g => `<div class="meta">${iconeMeta(g)}<b>${g.left}</b></div>`).join('');
+  janela(`<p>O pavio acabou! Desarme a bomba e ganhe mais tempo:</p><p class="peqAviso">A compra dá +5 jogadas e reinicia o pavio da bomba.</p><div class="linhaMetas">${falta}</div>
+    <div class="botoes">${ofertaMais()}<button class="btn cinza peq" data-a="desistir">Desistir</button><p class="peqAviso">Desistir faz você perder 1 vida.</p></div>`,
+    { rib: 'Atenção', ribCor: 'roxo', fechar: false, acao: a => comprarMais(a, () => G.desarmar(5)) });
 }
 function derrota() {
   const L = faseL, esp = typeof L === 'string'; G = null; RRMeta.derrota();

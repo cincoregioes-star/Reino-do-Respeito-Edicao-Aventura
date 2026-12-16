@@ -689,6 +689,7 @@
       }
       G.busy = false;
     };
+    G.desarmar = n => { ALL.forEach(y => { if (y.block && y.block.t === 'bomba') { y.block.cd = Math.max(y.block.cd, 0) < 5 ? 5 : y.block.cd; y.block.cd0 = Math.max(y.block.cd0 || 0, y.block.cd); } }); G.bombaExplodiu = false; G.extraMoves(n); };
     G.extraMoves = n => { G.moves += n; G.state = 'play'; G.busy = false; H.moves(); H.idle(); };
 
     fillInit();
