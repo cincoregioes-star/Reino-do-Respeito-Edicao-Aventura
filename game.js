@@ -156,7 +156,7 @@ function corrigirContraste() {
     return false;
   };
   card.querySelectorAll('*').forEach(e => {
-    if (e.tagName === 'BUTTON' || e.closest('button') || e.tagName === 'IMG' || e.tagName === 'svg' || e.closest('svg')) return;
+    if (e.tagName === 'BUTTON' || e.closest('button') || e.tagName === 'IMG' || e.tagName === 'svg' || e.closest('svg') || e.closest('.preInner')) return;
     const tx = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()); if (!tx) return;
     const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden') return;
     if (lum(cs.color) > 0.62 || temFundo(e)) return;
@@ -567,7 +567,7 @@ function iconeVolume() { $('btVolume').innerHTML = `<img src="${IMG('ui/bt-volum
 function config() {
   janela(`${htmlVolume()}
     <p style="font-size:13.5px;margin-top:12px">Idealização e projeto pedagógico: <b>Prof. Carlos André Tavares de Lima</b><br>Reino do Respeito · Edição Aventura</p>
-    <div class="botoes"><button class="btn azul peq" data-a="cheia">${document.fullscreenElement ? 'Sair da tela cheia' : 'Tela cheia'}</button><button class="btn azul peq" data-a="historia">Rever a história</button><button class="btn azul peq" data-a="creditos">Créditos</button><button class="btn azul peq" data-a="backup">Backup do progresso</button><button class="btn azul peq" data-a="relatorio">Relatório do professor</button><button class="btn cinza peq" data-a="zerar">Apagar progresso</button></div>`,
+    <div class="botoes"><button class="btn" data-a="fechar">Continuar</button><button class="btn azul peq" data-a="cheia">${document.fullscreenElement ? 'Sair da tela cheia' : 'Tela cheia'}</button><button class="btn azul peq" data-a="historia">Rever a história</button><button class="btn azul peq" data-a="creditos">Créditos</button><button class="btn azul peq" data-a="backup">Backup do progresso</button><button class="btn azul peq" data-a="relatorio">Relatório do professor</button><button class="btn cinza peq" data-a="zerar">Apagar progresso</button></div>`,
     { rib: 'Configurações', acao: a => {
       if (trocarSomMusica(a)) config();
       else if (a === 'historia') { fecharJanela(); historia('tudo'); }
@@ -1152,11 +1152,16 @@ $('btPausa').onclick = () => {
   som('click'); RUN.pausaIni = performance.now();
   const volta = () => { if (RUN.pausaIni) { RUN.pausa += performance.now() - RUN.pausaIni; RUN.pausaIni = 0; } };
   janela(`${htmlVolume()}
-    <div class="botoes"><button class="btn" data-a="fechar">Continuar</button><button class="btn azul peq" data-a="cheia">${document.fullscreenElement ? 'Sair da tela cheia' : 'Tela cheia'}</button><button class="btn laranja peq" data-a="sair">Sair da fase</button><p class="peqAviso">Sair da fase faz você perder 1 vida.</p></div>`,
-    { rib: 'Pausa', aoFechar: volta, acao: a => {
+    <div class="botoes menuPausa"><button class="btn" data-a="fechar">Continuar</button>
+    <button class="btn laranja peq" data-a="reiniciar">Jogar de novo</button>
+    <button class="btn azul peq" data-a="reino">Voltar ao reino</button>
+    <button class="btn azul peq" data-a="cheia">${document.fullscreenElement ? 'Sair da tela cheia' : 'Tela cheia'}</button>
+    <p class="peqAviso">Jogar de novo ou sair da fase custa 1 vida.</p></div>`,
+    { rib: 'Configurações', aoFechar: volta, acao: a => {
       if (trocarSomMusica(a)) { volta(); $('btPausa').click(); }
       else if (a === 'cheia') { telaCheia(); fecharJanela(); volta(); }
-      else if (a === 'sair') { volta(); perderVida(); fecharJanela(); sairDaFase(); }
+      else if (a === 'reiniciar') { const L = faseL; volta(); perderVida(); fecharJanela(); if (S.vidas <= 0) sairDaFase(); else RREfx.cobrir('fade', () => { G = null; iniciarFase(L); }); }
+      else if (a === 'mapa' || a === 'reino') { volta(); perderVida(); fecharJanela(); RREfx.cobrir('fade', () => { G = null; mostrar(a === 'mapa' ? 'sMapa' : 'sReino'); }).then(() => anunciarLiberacoes()); }
     } });
 };
 function sairDaFase() { RREfx.cobrir('fade', () => { G = null; mostrar(typeof faseL === 'string' ? 'sMapa' : 'sReino'); }).then(() => anunciarLiberacoes()); }
