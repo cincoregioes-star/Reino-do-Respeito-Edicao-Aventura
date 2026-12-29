@@ -288,7 +288,7 @@ function ajustarCena() {
 addEventListener('resize', () => { if (telaAtual === 'sReino') ajustarCena(); });
 function renderReino() {
   sincCons();
-  renderBtPasse(); renderBtRel(); iconeVolume();
+  renderBtPasse(); renderBtRel(); renderBtMis(); iconeVolume();
   const i = S.vista, I = ILHAS[i];
   $('rNome').textContent = I.nome; $('rTema').textContent = `Ilha ${i + 1} de ${NI} · ${I.tema}`;
   $('ilAnt').disabled = i === 0; $('ilProx').disabled = i === NI - 1 || !ilhaLiberada(i + 1);
@@ -730,6 +730,13 @@ function abrirRel() {
       { rib: 'Desafio Relâmpago', ribCor: 'roxo', acao: a => { if (a === 'comecar') { S.rel.ate = Date.now() + REL_MIN * 60000; S.rel.vit = 0; guardar(); som('conquista'); renderBtRel(); abrirRel(); } } });
   }
 }
+/* botão Missões na tela do Reino */
+function renderBtMis() {
+  const b = $('btMis'); if (!b || !window.RRMeta) return;
+  const M = RRMeta.missoes();
+  b.innerHTML = `<img src="${URL_IC.din}" alt=""><span>Missões</span><small>${Object.keys(M.ok).length}/${M.lista.length}</small>`;
+}
+$('btMis').onclick = () => { som('click'); mostrar('sPremios'); RRMeta.abrirAba('missoes'); };
 /* chamado na vitória; devolve um texto para a janela de vitória */
 function relVitoria() {
   if (!relAtivo()) return '';
@@ -1539,7 +1546,8 @@ async function vitoria() {
     ${primeiraEsp && F.premio.inv ? `<p class="itensGanhos">Itens: ${Object.keys(F.premio.inv).map(k => `+${F.premio.inv[k]} ${NOMES_REF[k]}`).join(' · ')}</p>` : ''}
     ${novosHerois.map(h => `<div class="novoHeroi"><img src="${RRMeta.retratoUrl(h)}" alt=""><div><b>Personagem desbloqueado!</b><span>${RRMeta.HEROIS[h].nome}: ${RRMeta.HEROIS[h].desc}</span></div></div>`).join('')}
     ${meta.novas.length ? htmlNovasConquistas(meta.novas) : ''}
-    ${meta.feitas.length ? `<div class="novasConq">${meta.feitas.map(m => `<div class="nc"><span>🎯</span><div><b>Missão do dia cumprida</b><small>${m.txt} · +100 moedas, +10 joias</small></div></div>`).join('')}</div>` : ''}
+    ${meta.bau ? `<div class="novasConq"><div class="nc"><span>🧰</span><div><b>Baú das vitórias!</b><small>${meta.bau}</small></div></div></div>` : ''}
+    ${meta.feitas.length ? `<div class="novasConq">${meta.feitas.map(m => `<div class="nc"><span>🎯</span><div><b>Missão do dia cumprida</b><small>${m.txt} · ${m.ganho}, +100 moedas, +10 joias</small></div></div>`).join('')}</div>` : ''}
     ${ilhaFim ? `<div class="capFim"><b>Capítulo concluído: ${cap.titulo}</b><p>${cap.encerramento}</p><p class="gancho">${cap.gancho}</p></div>` : ''}
     ${primeira && !esp ? (() => { const iL = ilhaDe(L), cc = ILHAS[iL].cons[L - INICIO[iL]]; return cc ? `<div class="novaCons"><img src="${RRConst.url(cc, IMG)}" alt=""><div><small>${cc[3] === 'ponte' ? 'A ponte será erguida agora' : 'Conquista: construção erguida'}</small><b>${cc[0]}</b></div></div>` : ''; })() : ''}
     ${ilhaNova ? `<p style="font-weight:900;color:#1d6b12">Nova ilha liberada: ${ILHAS[ilhaDe(L + 1)].nome}!</p>` : ''}

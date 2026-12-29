@@ -62,14 +62,28 @@
     { k: 'reforco', txt: n => `Use ${n} reforço${n > 1 ? 's' : ''}`, n: [1, 2, 3] },
     { k: 'tres', txt: n => `Ganhe 3 estrelas em ${n} fase${n > 1 ? 's' : ''}`, n: [1, 2] },
     { k: 'pontos', txt: n => `Marque ${n} pontos em uma fase`, n: [1800, 2500, 3200], max: true },
-    { k: 'moeda', txt: n => `Ganhe ${n} moedas`, n: [100, 200, 300] }
+    { k: 'moeda', txt: n => `Ganhe ${n} moedas`, n: [100, 200, 300] },
+    { k: 'seq', txt: n => `Vença ${n} fases seguidas`, n: [2, 3, 4], max: true }
   ];
+  const QTD_MISSOES = 5, VIT_BAU = 3;
+  /* reforços de prêmio: só os que o jogador já conhece */
+  const ORDEM = ['foguete', 'dinamite', 'martelo', 'bola', 'ariete', 'broca', 'varinha', 'aviao'];
+  const liberados = () => { const l = ORDEM.filter(refLiberado); return l.length ? l : ['foguete']; };
+  const darRef = (k, n) => { S.inv[k] = (S.inv[k] || 0) + n; return `+${n} ${NOMES_REF[k]}`; };
+  const refDaMissao = i => { const l = liberados(); return l[i % l.length]; };
+  function criarMissao(esc, r) { const p = esc.splice(Math.floor(r() * esc.length), 1)[0]; const n = p.n[Math.floor(r() * p.n.length)]; return { id: p.k + '_' + n, k: p.k, n, txt: p.txt(n), max: !!p.max }; }
+  /* completa a lista do dia até 5 missões, sem apagar o progresso */
+  function completar(M) {
+    const r = seed(M.dia + '+'), esc = POOL.filter(p => !M.lista.some(m => m.k === p.k));
+    while (M.lista.length < QTD_MISSOES && esc.length) M.lista.push(criarMissao(esc, r));
+    return M;
+  }
   function missoes() {
     const d = hoje();
-    if (S.missao && S.missao.dia === d) return S.missao;
+    if (S.missao && S.missao.dia === d) { if (S.missao.lista.length < QTD_MISSOES) { completar(S.missao); guardar(); } return S.missao; }
     const r = seed(d + (S.cont.dias || []).length * 0), esc = POOL.slice(), lista = [];
-    for (let i = 0; i < 3; i++) { const p = esc.splice(Math.floor(r() * esc.length), 1)[0]; const n = p.n[Math.floor(r() * p.n.length)]; lista.push({ id: p.k + '_' + n, k: p.k, n, txt: p.txt(n), max: !!p.max }); }
-    S.missao = { dia: d, lista, prog: {}, ok: {}, bonus: 0 };
+    for (let i = 0; i < QTD_MISSOES; i++) lista.push(criarMissao(esc, r));
+    S.missao = completar({ dia: d, lista, prog: {}, ok: {}, bonus: 0 });
     const dias = S.cont.dias = S.cont.dias || []; if (!dias.includes(d)) { dias.push(d); if (dias.length > 60) dias.shift(); }
     guardar(); return S.missao;
   }
@@ -78,10 +92,10 @@
     n = n === undefined ? 1 : n; const M = missoes(), feitas = [];
     for (const m of M.lista) if (m.k === k && !M.ok[m.id]) {
       M.prog[m.id] = m.max ? Math.max(M.prog[m.id] || 0, n) : (M.prog[m.id] || 0) + n;
-      if (M.prog[m.id] >= m.n) { M.ok[m.id] = 1; S.moedas += 100; S.cristais += 10; S.cont.missoes = (S.cont.missoes || 0) + 1; feitas.push(m); }
+      if (M.prog[m.id] >= m.n) { M.ok[m.id] = 1; S.moedas += 100; S.cristais += 10; m.ganho = darRef(refDaMissao(M.lista.indexOf(m)), 2); S.cont.missoes = (S.cont.missoes || 0) + 1; feitas.push(m); }
     }
-    if (feitas.length && Object.keys(M.ok).length === M.lista.length && !M.bonus) { M.bonus = 1; S.moedas += 200; S.inv.foguete++; S.inv.dinamite++; feitas.bonus = true; }
-    if (feitas.length) { guardar(); feitas.forEach(m => { if (root.RREfx && !RREfx.ocupado()) toast('Missão cumprida: ' + m.txt); }); }
+    if (feitas.length && Object.keys(M.ok).length === M.lista.length && !M.bonus) { M.bonus = 1; S.moedas += 200; liberados().forEach(k => darRef(k, 1)); feitas.bonus = true; }
+    if (feitas.length) { guardar(); feitas.forEach(m => { if (root.RREfx && !RREfx.ocupado()) toast(`Missão cumprida! ${m.ganho}`); }); }
     return feitas;
   }
 
@@ -129,9 +143,14 @@
     if (esp) { const a = S.esp[L] || { est: 0, vezes: 0 }; S.esp[L] = { est: Math.max(a.est, r.est), vezes: a.vezes + 1, pts: Math.max(a.pts || 0, r.pts) }; }
     const feitas = [].concat(evento('vit', 1), evento('pecas', r.pecas), evento('pontos', r.pts), evento('moeda', r.moedas));
     if (r.est === 3) feitas.push(...evento('tres', 1));
+    feitas.push(...evento('seq', S.streak || 0));
+    /* baú das vitórias: a cada 3 fases vencidas, 2 reforços; repete sempre */
+    let bau = '';
+    S.cont.bauVit = (S.cont.bauVit || 0) + 1;
+    if (S.cont.bauVit >= VIT_BAU) { S.cont.bauVit = 0; const l = liberados(), a = l[Math.floor(Math.random() * l.length)], b = l[Math.floor(Math.random() * l.length)]; bau = [darRef(a, 1), darRef(b, 1)].join(' e '); }
     const novas = conquistas();
     guardar();
-    return { novoRecorde, feitas, novas };
+    return { novoRecorde, feitas, novas, bau };
   }
   function derrota() { S.cont = S.cont || {}; S.cont.derrotas = (S.cont.derrotas || 0) + 1; guardar(); }
 
@@ -152,9 +171,10 @@
 
   function abaMissoes() {
     const M = missoes(), fei = Object.keys(M.ok).length;
-    const item = m => { const v = Math.min(m.n, M.prog[m.id] || 0), ok = !!M.ok[m.id];
-      return `<div class="linhaP ${ok ? 'ok' : ''}"><span class="ico">${ok ? '✅' : '🎯'}</span><div class="tx"><b>${m.txt}</b>${barra(v, m.n)}<small>${fmtN(v)} / ${fmtN(m.n)} · prêmio: 100 moedas + 10 joias</small></div></div>`; };
-    return `<p class="info">Novas missões todo dia. Hoje: <b>${fei}/3</b> cumpridas. Cumpra as 3 para ganhar um baú extra (200 moedas, foguete e dinamite).</p>${M.lista.map(item).join('')}
+    const item = (m, i) => { const v = Math.min(m.n, M.prog[m.id] || 0), ok = !!M.ok[m.id];
+      return `<div class="linhaP ${ok ? 'ok' : ''}"><span class="ico">${ok ? '✅' : '🎯'}</span><div class="tx"><b>${m.txt}</b>${barra(v, m.n)}<small>${fmtN(v)} / ${fmtN(m.n)} · prêmio: <b>2× ${NOMES_REF[refDaMissao(i)]}</b>, 100 moedas e 10 joias</small></div></div>`; };
+    return `<p class="info">Novas missões todo dia. Hoje: <b>${fei}/${M.lista.length}</b> cumpridas. Cumpra todas para ganhar o Baú do dia (200 moedas e 1 de cada reforço liberado).</p>
+      <div class="linhaP"><span class="ico">🧰</span><div class="tx"><b>Baú das vitórias</b>${barra(S.cont.bauVit || 0, VIT_BAU)}<small>${S.cont.bauVit || 0} / ${VIT_BAU} vitórias · prêmio: 2 reforços. Repete sempre!</small></div></div>${M.lista.map(item).join('')}
       ${M.bonus ? '<div class="linhaP ok"><span class="ico">🎁</span><div class="tx"><b>Baú do dia recebido!</b><small>Volte amanhã para novas missões.</small></div></div>' : ''}`;
   }
   function abaConquistas() {
