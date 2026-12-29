@@ -1115,3 +1115,10 @@ html.u3-painel_modal .card .preInner p[style*="24365f"],html.u3-painel_modal .ca
 /* conversas: personagens menores e nas laterais, para não tapar a placa/nome da escola do fundo */
 #historia .quadro .cenaConv .pers{height:38%!important;bottom:-5%!important}
 .compra{display:flex;flex-direction:column;align-items:center;gap:2px;margin:4px 0}.compra small{display:flex;align-items:center;gap:6px;font-weight:900;color:#ffe9b0;text-shadow:0 1px 2px #000;font-size:15px}.compra .btn{margin:0}
+
+/* barra da sequência de vitórias */
+.barraSeq{display:flex;gap:4px;margin:4px 0}
+.barraSeq span{flex:1;display:flex;flex-direction:column;align-items:center;font-size:10px;line-height:1.1;padding:3px 2px;border-radius:8px;background:#e5d9b4;filter:grayscale(1);opacity:.6}
+.barraSeq span.on{background:#ffd35a;filter:none;opacity:1}
+.barraSeq img{width:24px;height:24px;object-fit:contain}
+.sequencia small{display:block;font-size:10.5px}

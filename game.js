@@ -802,7 +802,6 @@ function preFase(L) {
   const rosto = retratoHtml(F, i, L);
   const metas = F.goals.map(g => `<div class="meta">${iconeMeta(g)}<b>${g.t === 'cor' ? g.n : g.t === 'troll' ? 'Troll' : g.t === 'torre' ? F.torres.length : g.t === 'fogo' ? F.agua.fogos.length : g.t === 'viral' ? F.viral.cols.length : g.t === 'gelo' ? F.obs.join('').split('g').length - 1 : g.t === 'gigante' ? 7 * (F.obs.join('').split('G').length - 1) : g.t === 'carta' ? F.cartas : ''}</b></div>`).join('');
   const nomes = F.goals.map(g => g.t === 'cor' ? `${g.n} ${PECAS[g.c].nome}` : NOME_META[g.t]).join(' · ');
-  const seq = S.streak >= 3 ? 'Foguete + Dinamite + Bola da Amizade' : S.streak === 2 ? 'Foguete + Dinamite' : S.streak === 1 ? 'Foguete' : '';
   const ref = ['foguete', 'dinamite', 'bola'].filter(refLiberado).map(k => `<button data-a="pre" data-k="${k}" class="${preSel[k] ? 'sel' : ''}" aria-label="${NOMES_REF[k]}"><img src="${URL_IC[{ foguete: 'rh', dinamite: 'din', bola: 'ball' }[k]]}" alt="">${preSel[k] ? `<span class="ck">${IC.check(24)}</span>` : ''}<span class="q">${S.inv[k] || 0}</span></button>`).join('');
   const estAtual = esp ? (S.esp[L] || {}).est || 0 : (S.est || {})[L] || 0, rec = (S.rec || {})[String(L)];
   const premioTxt = esp && !estAtual ? `<p class="premioEsp">Prêmio: ${IC.moeda(20)} ${F.premio.moedas} · ${IC.cristal(20)} ${F.premio.cristais}${F.premio.heroi ? ' · personagem: ' + RRMeta.HEROIS[F.premio.heroi].nome : ''}</p>` : '';
@@ -810,7 +809,7 @@ function preFase(L) {
     <div class="caso"><div class="retratoCaso">${rosto}</div><b style="display:block;color:#123c80">${F.nome}</b>${F.txt}${esp ? `<br><i style="font-size:13.5px;color:#4a3a7a">${F.hist}</i>` : ''}<div style="clear:both"></div></div>
     <div class="linhaMetas">${metas}</div><p style="font-size:13.5px;margin:0;font-weight:800;color:#24365f">${nomes}</p>
     <p class="preTit">Selecionar Reforços:</p><div class="preRef">${ref}</div>
-    ${seq ? `<div class="sequencia">Sequência de ${S.streak} ${S.streak > 1 ? 'vitórias' : 'vitória'}: você ganha ${seq} de presente!</div>` : `<div class="sequencia">Vença fases seguidas para ganhar reforços de presente.</div>`}
+    <div class="sequencia"><b>${S.streak ? `Sequência: ${S.streak} ${S.streak > 1 ? 'vitórias' : 'vitória'}` : 'Sequência de vitórias'}</b><div class="barraSeq">${[['rh', 'Foguete'], ['din', '+ Dinamite'], ['ball', '+ Bola']].map(([k, n], j) => `<span class="${S.streak > j ? 'on' : ''}"><img src="${URL_IC[k]}" alt="">${n}</span>`).join('')}</div><small>${S.streak ? 'Se perder, a sequência volta ao zero!' : 'Vença seguidas e comece com reforços de presente.'}</small></div>
     ${estAtual || rec ? `<div class="melhor">${RRMeta.medalhaHtml(estAtual, 34)}<span>${rec ? 'Seu recorde: <b>' + RRMeta.fmtN(rec.pts) + '</b> pontos' : ''}</span></div>` : ''}${premioTxt}${!esp && L === S.prog ? `<p style="font-size:14px;font-weight:900;color:#5a3400;display:flex;align-items:center;justify-content:center;gap:4px;margin:4px 0 0">${CHAVE(20)} +${chavesDaFase(L)} chave${chavesDaFase(L) > 1 ? 's' : ''} para o Passe do Reino</p>` : ''}
     </div><div class="botoes"><button class="btn" data-a="jogar" style="font-size:30px">Jogar</button></div>`,
     { pre: 1, rib: esp ? F.nome : `Fase ${L + 1}`, ribCor: F.troll || F.dif === 2 ? 'roxo' : F.dif ? 'vermelho' : '', acao: (a, b) => {
@@ -973,7 +972,7 @@ function chegou(k) {
 }
 
 /* ritmo das jogadas: 1 = original; menor = mais lento */
-const VEL_JOGO = 0.55;
+const VEL_JOGO = 0.85;
 const Hk = {
   // cada cascata seguida toca um pouco mais aguda
   sound: n => som(n, undefined, /^(combinar|combo-)/.test(n) && G ? 1 + Math.min(6, Math.max(0, G.combo - 1)) * .08 : 1),

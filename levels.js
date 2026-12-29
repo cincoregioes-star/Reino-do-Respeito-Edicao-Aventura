@@ -260,6 +260,9 @@
   /* desenhos de tabuleiro com bloqueios fixos: formatos.js */
   const FMT = (typeof module !== 'undefined' && module.exports) ? require('./formatos.js') : root.RRFormatos;
   if (FMT) FMT.aplicar(FASES);
+  /* fases curtas e em ondas: ritmo.js */
+  const RIT = (typeof module !== 'undefined' && module.exports) ? require('./ritmo.js') : root.RRRitmo;
+  if (RIT) RIT.aplicar(FASES);
   const CAP_EXTRA = EX ? EX.CAP : [];
   const ilhaDe = L => { let i = 0; while (i < INICIO.length - 1 && L >= INICIO[i + 1]) i++; return i; };
   /* acesso unificado: número = fase principal; texto ("B1") = fase especial */
