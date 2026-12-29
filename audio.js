@@ -76,7 +76,7 @@
     return null;
   }
   /* toca um efeito. Evita repetição descontrolada: intervalo mínimo por som, no máximo 3 iguais e 8 ao mesmo tempo */
-  function som(n, v) {
+  function som(n, v, tom) {
     if (!lig('som')) return;
     n = resolver(n); if (!n) return;
     const t = performance.now(); if (ultimo[n] && t - ultimo[n] < 60) return; ultimo[n] = t;
@@ -86,6 +86,7 @@
       ativos.efeitos++; noAr[n] = (noAr[n] || 0) + 1;
       const fim = () => { ativos.efeitos = Math.max(0, ativos.efeitos - 1); noAr[n] = Math.max(0, (noAr[n] || 1) - 1); };
       c.addEventListener('ended', fim, { once: true }); c.addEventListener('error', fim, { once: true });
+      if (tom && tom !== 1) { c.preservesPitch = false; c.playbackRate = tom; }
       c.play().catch(fim);
     } catch (e) { }
   }

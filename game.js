@@ -975,7 +975,14 @@ function chegou(k) {
 /* ritmo das jogadas: 1 = original; menor = mais lento */
 const VEL_JOGO = 0.55;
 const Hk = {
-  sound: n => som(n),
+  // cada cascata seguida toca um pouco mais aguda
+  sound: n => som(n, undefined, /^(combinar|combo-)/.test(n) && G ? 1 + Math.min(6, Math.max(0, G.combo - 1)) * .08 : 1),
+  // dois reforços juntos: clarão, onda de choque, tremor mais forte e aviso
+  juncao: c => {
+    fx.booms.push({ r: c.r, c: c.c, R: 2, t: agora() }); fx.flashes.push({ x: c.c + .5, y: c.r + .5, t: agora(), col: '#ffe14d' });
+    for (let i = 0; i < 36; i++) { const a = i / 36 * 6.28, v = 8 + Math.random() * 3; fx.part.push({ x: c.c + .5, y: c.r + .5, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: agora(), col: i % 2 ? '#ffe14d' : '#fff', r: .08, estrela: true }); }
+    tremor = agora(); tremorF = 8; som('magic'); RREfx.pop('Super combo!', 'gde');
+  },
   wait: ms => new Promise(r => setTimeout(r, ms / VEL_JOGO)),
   aviao: alvos => new Promise(res => {
     const cv = $('tab'), R = cv.getBoundingClientRect(), d = document.createElement('div');
@@ -993,7 +1000,10 @@ const Hk = {
     for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, v = 2.5 + Math.random() * 4.5; fx.part.push({ x: c.c + .5, y: c.r + .5, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2, t: agora(), col, r: .05 + Math.random() * .08, estrela: Math.random() < .35 }); }
     fx.flashes.push({ x: c.c + .5, y: c.r + .5, t: agora(), col });
   },
-  spawn: p => { p.s = .2; p.brilha = agora(); },
+  spawn: p => {
+    p.s = .2; p.brilha = agora();
+    for (let i = 0; i < 10; i++) { const a = i / 10 * 6.28; fx.part.push({ x: p.x + .5, y: p.y + .5, vx: Math.cos(a) * 3.5, vy: Math.sin(a) * 3.5 - 1, t: agora(), col: '#fff3a0', r: .06, estrela: true }); }
+  },
   unlock: c => { for (let i = 0; i < 10; i++) fx.part.push({ x: c.c + .5, y: c.r + .5, vx: (Math.random() - .5) * 7, vy: (Math.random() - .9) * 7, t: agora(), col: '#dfe6ee', r: .07 }); },
   blockHit: c => { tremor = agora(); tremorF = 2.5; const gelo = c.block && c.block.t === 'gelo' || (!c.block && fx.ultimoGelo === c); for (let i = 0; i < 12; i++) fx.part.push({ x: c.c + .5, y: c.r + .5, vx: (Math.random() - .5) * 8, vy: (Math.random() - .9) * 8, t: agora(), col: gelo ? ['#e8f8ff', '#9fd8ff', '#ffffff'][i % 3] : c.block && (c.block.t === 'celular' || c.block.t === 'viral') ? '#5b3a8c' : ['#c4702a', '#8e4e1c', '#f6b36a'][i % 3], r: .06 + Math.random() * .06, lasca: true }); },
   goal: (o, cell) => {

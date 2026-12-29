@@ -312,7 +312,7 @@
 
     async function combo(a, b) {
       const pa = a.p, pb = b.p, t1 = pa.sp, t2 = pb.sp;
-      a.p = null; b.p = null; pa.dead = pb.dead = true; torreDmg(a); torreDmg(b); H.pop(pa, a, true); H.pop(pb, b, true);
+      a.p = null; b.p = null; pa.dead = pb.dead = true; torreDmg(a); torreDmg(b); H.pop(pa, a, true); H.pop(pb, b, true); H.juncao(b);
       const isR = t => t === 'rh' || t === 'rv';
       const has = t => t1 === t || t2 === t;
       const x = b;
