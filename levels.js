@@ -263,6 +263,8 @@
   /* fases curtas e em ondas: ritmo.js */
   const RIT = (typeof module !== 'undefined' && module.exports) ? require('./ritmo.js') : root.RRRitmo;
   if (RIT) RIT.aplicar(FASES);
+  /* mais desafio (pedido após o teste): 4 jogadas a menos em todas as fases, inclusive as especiais */
+  FASES.concat(ESPECIAIS).forEach(f => { f.moves -= 4; });
   const CAP_EXTRA = EX ? EX.CAP : [];
   const ilhaDe = L => { let i = 0; while (i < INICIO.length - 1 && L >= INICIO[i + 1]) i++; return i; };
   /* acesso unificado: número = fase principal; texto ("B1") = fase especial */
