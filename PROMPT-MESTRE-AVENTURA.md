@@ -71,4 +71,4 @@ Settings → Pages → Deploy from a branch → main / (root).
 - O jogo tem **200 fases em 23 distritos** (veja `docs/ROTEIRO-200-FASES.md`), não 50.
 - **Não existe painel de tarefas.** Cada fase vencida ergue automaticamente uma construção dourada nova; a última fase do distrito ergue a ponte e abre o baú real. As joias azuis compram vidas, jogadas extras, pacotes de reforços e moedas.
 - Roteiro no estilo de reconstrução de reino, com elenco original: Rei Benício, Rainha Aurora, Princesa Lia, Mestre Ravi (apresenta os reforços), Vizir Cochicho (vilão que se repara no final), além de Léo, Bia, Davi e os Trolls. Tema: combate ao bullying e ao cyberbullying.
-- Prompts de arte e vídeo para o Google Flow: `docs/PROMPTS-GOOGLE-FLOW.md` e `docs/CONSTRUCOES-DOURADAS.md`.
+- Prompts de arte e vídeo de arte: `docs/PROMPTS-DE-ARTE.md` e `docs/CONSTRUCOES-DOURADAS.md`.

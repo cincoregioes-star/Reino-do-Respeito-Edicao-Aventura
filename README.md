@@ -27,7 +27,7 @@ Idealização e projeto pedagógico: Prof. Carlos André Tavares de Lima.
 | `core.js` | regras do jogo de combinar peças (sem tela) |
 | `levels.js` | 8 ilhas, 50 fases, 10 fases especiais, estrelas por fase |
 | `levels_extra.js` | Parte 2: 15 ilhas e 150 fases (51–200), gerado e calibrado por simulação |
-| `docs/` | roteiro das 200 fases, análise do vídeo e prompts para o Google Flow |
+| `docs/` | roteiro das 200 fases, análise do vídeo e prompts de arte |
 | `story.js` | cenas de história, capítulos e créditos |
 | `enemies.js` | inimigos, fases de fúria do Troll e dicas |
 | `effects.js` | transições, cinemáticas, partículas, game over, créditos |
@@ -61,12 +61,12 @@ créditos, Prêmios (7 abas), fases especiais, salvar/recarregar, celular (420×
 ## Parte 2 (fases 51–200)
 - 15 ilhas novas com 10 fases cada, tema educativo por ilha e chefe na 10ª fase (Troll Supremo na fase 200).
 - Padrão de cada ilha: abertura, caixotes, gelo, celulares e correntes, **batalha de torres**, viral ou cartas, mistura, Troll Gigante, desafio difícil, chefe.
-- Enquanto você não colocar arte nova, as ilhas 9–23 reutilizam a arte das 8 primeiras com outra cor. Para usar arte do Flow, veja `docs/PROMPTS-GOOGLE-FLOW.md` e as listas `assets/img/ilhas/lista.js` e `assets/img/cenarios/lista.js`.
-- Vídeos do Flow ainda não são tocados pelo jogo (hoje as cenas usam imagens e animações).
+- Enquanto você não colocar arte nova, as ilhas 9–23 reutilizam a arte das 8 primeiras com outra cor. Para usar arte, veja `docs/PROMPTS-DE-ARTE.md` e as listas `assets/img/ilhas/lista.js` e `assets/img/cenarios/lista.js`.
+- Vídeos ainda não são tocados pelo jogo (hoje as cenas usam imagens e animações).
 
 ## Reino Dourado (construções automáticas)
 - **Sem tarefas e sem compras de obra.** Cada fase vencida pela primeira vez ergue sozinha a construção dourada do seu lugar no distrito, com animação de obra e brilho. A última fase do distrito ergue a Ponte Dourada, abre o baú real e libera o próximo distrito.
-- São 200 construções novas e douradas (`construcoes.js`, desenhadas em SVG). Para usar arte do Google Flow, veja `docs/CONSTRUCOES-DOURADAS.md` e `assets/img/construcoes/lista.js`.
+- São 200 construções novas e douradas (`construcoes.js`, desenhadas em SVG). Para usar arte própria, veja `docs/CONSTRUCOES-DOURADAS.md` e `assets/img/construcoes/lista.js`.
 - **Joias azuis**: compram vidas cheias, 5 jogadas extras ao perder a fase, pacotes de reforços e moedas (aba Loja).
 - **Reforços liberados aos poucos** pelo Mestre Ravi (fases 3, 8, 10, 14, 16, 20, 28 e 36).
 - **Elenco do Reino**: Rei Benício, Rainha Aurora, Princesa Lia, Mestre Ravi e Vizir Cochicho (desenhados em SVG em `construcoes.js`). Roteiro em `docs/ROTEIRO-REAL.md`.

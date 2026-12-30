@@ -99,7 +99,7 @@
   ];
 
 
-  /* novidades inspiradas no Royal Kingdom: Troll Gigante (se divide ao ser derrotado) e cartas de amizade para recolher */
+  /* novidades: Troll Gigante (se divide ao ser derrotado) e cartas de amizade para recolher */
   const NOVIDADES = {
     8: { moves: 18, cartas: 3, goals: [G.carta, G.corrente], txt: ' Recolha as cartas de amizade: elas chegam a quem precisa quando descem até o fundo.' },
     20: { moves: 20, obs: ['........', '........', '...G....', '........', '........', '..pppp..', '........', '........'], goals: [G.gigante, G.celular], txt: ' O Troll Gigante apareceu! A cada golpe ele se divide em trolls menores: derrote todos.' },
@@ -112,7 +112,7 @@
   /* pontos para 2 e 3 estrelas (vencer já dá 1 estrela); calculados com o robô que joga as fases */
   const ESTRELAS = [[1800,2200], [1750,2300], [1700,2200], [1950,2550], [1500,1950], [2650,3050], [1950,2500], [2850,3650], [2300,2750], [4550,5400], [1800,2350], [2600,3250], [2500,2900], [2200,2650], [1850,2250], [1400,1800], [2950,3550], [3000,3250], [2700,3250], [2950,3700], [2750,3350], [2800,3000], [2600,3100], [3150,3700], [2400,3100], [2100,2550], [3200,3900], [2200,3000], [1100,1400], [3800,4300], [2650,3250], [3150,4100], [2650,3150], [1350,1650], [2400,3000], [4000,4500], [2800,3300], [3450,3800], [2600,3150], [2100,2750], [2000,2450], [2100,2550], [4200,4650], [1450,1850], [2500,3250], [3750,4250], [2550,3100], [2800,3200], [950,1250], [4550,5000]];
   FASES.forEach((f, i) => { f.estrelas = ESTRELAS[i]; });
-  /* fases Difíceis (1) e Super Difíceis (2), como no Royal Kingdom: menos jogadas, mais chaves e moedas */
+  /* fases Difíceis (1) e Super Difíceis (2): menos jogadas, mais chaves e moedas */
   const DIFICIL = { 5: [1, 12], 11: [1, 12], 17: [1, 23], 23: [1, 20], 28: [1, 21], 32: [2, 25], 35: [1, 21], 41: [1, 14], 45: [2, 16], 47: [1, 24] }; // fase: [nível, jogadas]
   FASES.forEach((f, i) => {
     const d = DIFICIL[i + 1]; if (!d) return;

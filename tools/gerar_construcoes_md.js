@@ -1,4 +1,4 @@
-/* Gera docs/CONSTRUCOES-DOURADAS.md: tabela das 200 construções (fase, distrito, nome) e prompts do Google Flow.
+/* Gera docs/CONSTRUCOES-DOURADAS.md: tabela das 200 construções (fase, distrito, nome) e prompts do gerador de imagens.
    Uso: node tools/gerar_construcoes_md.js */
 global.window = global;
 const fs = require('fs'), path = require('path');
@@ -29,15 +29,15 @@ const DESC = {
 };
 const out = [];
 out.push('# Construções douradas: 200 construções, uma por fase\n');
-out.push('Ao vencer uma fase pela primeira vez, a construção daquele lugar se ergue sozinha no distrito (nada de tarefas ou compras). A última fase de cada distrito ergue a **Ponte Dourada** até o próximo. Os desenhos que vêm no jogo são em SVG; para trocar por arte do Google Flow, salve a imagem como `assets/img/construcoes/NNN.webp` (NNN = número da fase com 3 dígitos) e escreva o número em `assets/img/construcoes/lista.js`.\n');
-out.push('## Como gerar no Google Flow\n');
+out.push('Ao vencer uma fase pela primeira vez, a construção daquele lugar se ergue sozinha no distrito (nada de tarefas ou compras). A última fase de cada distrito ergue a **Ponte Dourada** até o próximo. Os desenhos que vêm no jogo são em SVG; para trocar por arte própria, salve a imagem como `assets/img/construcoes/NNN.webp` (NNN = número da fase com 3 dígitos) e escreva o número em `assets/img/construcoes/lista.js`.\n');
+out.push('## Como gerar no gerador de imagens\n');
 out.push('> **STYLE LOCK DOURADO:** stylized 3D animated feature-film look, glossy polished GOLD trim and golden roofs on cream stone walls, warm cinematic lighting, soft global illumination, rounded friendly shapes, rich saturated colors, tiny sparkles, clean children-friendly design, no text, no watermark, no logos.\n');
 out.push('Modelo de prompt: `STYLE LOCK DOURADO. Isolated game building on a transparent or plain white background, centered, 3/4 front view, ground contact at the bottom, with a soft round shadow: <DESCRIÇÃO>. Accent color: <COR>. Square 1:1 image, 600x650.`\n');
 out.push('Dicas: gere a mesma construção em 4 variações de cor de acento (vermelho, azul, verde, roxo) para ter reserva; remova o fundo antes de salvar em webp com transparência.\n');
 const ACC = ['red', 'blue', 'green', 'purple', 'orange', 'teal'];
 ILHAS.forEach((I, i) => {
   out.push(`\n## Distrito ${i + 1} · ${I.nome}\n`);
-  out.push('| Fase | Construção | Tipo | Prompt (Flow) |\n|---|---|---|---|');
+  out.push('| Fase | Construção | Tipo | Prompt  |\n|---|---|---|---|');
   I.cons.forEach((c, k) => {
     const L = INICIO[i] + k + 1;
     if (c[3] === 'ponte') { out.push(`| ${L} | ${c[0]} | ponte | \`STYLE LOCK DOURADO. A stone bridge with golden railings and glowing lanterns connecting two floating islands, side view, transparent background, wide 768x283.\` |`); return; }
@@ -45,7 +45,7 @@ ILHAS.forEach((I, i) => {
     out.push(`| ${L} | ${c[0]} | ${arq} | \`STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: ${DESC[arq]}. Accent color: ${ACC[+ai % 6]}. Square 600x650.\` |`);
   });
 });
-out.push('\n## Personagens do Reino (fichas para o Flow)\n');
+out.push('\n## Personagens do Reino (fichas)\n');
 out.push('1. **Rei Benício**: `STYLE LOCK. Character sheet, three poses: kind elderly king, round friendly face, white beard, golden crown with ruby, red royal robe with white fur collar, warm smile, holds a golden scepter.`');
 out.push('2. **Rainha Aurora**: `STYLE LOCK. Character sheet, three poses: elegant queen, brown hair in a high bun, small golden tiara with a blue gem, purple gown with golden necklace, gentle confident smile.`');
 out.push('3. **Princesa Lia**: `STYLE LOCK. Character sheet, three poses: cheerful princess, orange pigtails, freckles, small golden crown, blue vest with a press badge, holds a glowing magic tablet called the Royal Mural.`');

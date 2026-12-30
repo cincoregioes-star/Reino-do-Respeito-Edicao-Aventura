@@ -1,6 +1,6 @@
-# Prompts para o Google Flow · Reino do Respeito (Parte 2)
+# Prompts de arte · Reino do Respeito (Parte 2)
 
-Como usar: gere primeiro as **imagens de personagens** (seção 2), use-as como "ingredientes" ou "primeiro quadro" nos vídeos (seção 5). Os prompts estão em inglês porque o Flow costuma obedecer melhor; os títulos e as observações estão em português. Todos os vídeos são verticais (9:16) e de até 8 segundos.
+Como usar: gere primeiro as **imagens de personagens** (seção 2), use-as como "ingredientes" ou "primeiro quadro" nos vídeos (seção 5). Os prompts estão em inglês porque o gerador costuma obedecer melhor; os títulos e as observações estão em português. Todos os vídeos são verticais (9:16) e de até 8 segundos.
 
 ## 1. Trava de estilo (cole no começo de TODO prompt)
 > **STYLE LOCK:** stylized 3D animated feature-film look, warm cinematic lighting, soft global illumination, rounded friendly shapes, rich saturated colors, shallow depth of field, clean children-friendly design, no text, no watermark, no logos, no real brands.
@@ -29,7 +29,7 @@ Como usar: gere primeiro as **imagens de personagens** (seção 2), use-as como 
 6. `STYLE LOCK. Character sheet, three poses: Troll Supremo — giant being made of swirling dark smoke with speech-bubble spikes and phone-screen shards, glowing violet-red core, sad eyes in the center.`
 
 ## 3. Imagens das 15 ilhas novas (mapa, 1280×714, vista de cima em ângulo, ilha flutuante)
-Dica: no Flow use "Frames to image" com a imagem da ilha original indicada como referência para manter o enquadramento e os lugares dos prédios. Salve como `assets/img/ilhas/ilha-N.webp` e escreva N em `assets/img/ilhas/lista.js`.
+Dica: use "Frames to image" com a imagem da ilha original indicada como referência para manter o enquadramento e os lugares dos prédios. Salve como `assets/img/ilhas/ilha-N.webp` e escreva N em `assets/img/ilhas/lista.js`.
 
 | Ilha | Arte base (referência) | Prompt |
 |---|---|---|
@@ -63,7 +63,7 @@ Modelo: `STYLE LOCK. Vertical 9:16 background illustration for a puzzle game, {T
 7. **Batalha final:** `STYLE LOCK. Wide shot of Léo, Bia, Davi, Tito, Nina, Kauã and Malu side by side facing the Troll Supremo made of dark smoke on a citadel plaza, golden light behind the heroes.`
 8. **Final:** `STYLE LOCK. The smoke dissolving, a small sad shadow-child sitting alone and Léo sitting beside him offering a hand, soft sunrise, hopeful mood.`
 
-## 6. Vídeos curtos (8 s, 9:16) · no Flow use "Frames to video" com a imagem da seção 5 como primeiro quadro
+## 6. Vídeos curtos (8 s, 9:16) · use "Frames to video" com a imagem da seção 5 como primeiro quadro
 Para todos: `STYLE LOCK` + os trechos abaixo. **Negativo (campo "negative prompt" ou ao final):** no text, no subtitles, no logos, no gore, no scary faces, no blood, no weapons used on people.
 
 ### 6.1 Cinemáticas
@@ -118,7 +118,7 @@ Padrão: `Slow cinematic fly-over of {ILHA}, characters {PERSONAGENS} in the for
 - **Vídeos:** exporte em MP4 (H.264) vertical, até 8 s, e salve em `assets/video/`. O jogo ainda **não** toca vídeos; hoje as cenas usam imagens e animações. Para tocar vídeo é preciso adicionar um reprodutor ao `effects.js` (posso fazer isso depois).
 - **Sons:** efeitos e trilhas continuam em `assets/audio/`.
 
-## 8. Dicas de qualidade no Flow
+## 8. Dicas de qualidade
 1. Gere 3 variações de cada personagem e escolha a melhor; use sempre a mesma como ingrediente.
 2. Repita a descrição do personagem em todos os prompts.
 3. Mantenha o mesmo STYLE LOCK em tudo para a arte combinar com o resto do jogo.

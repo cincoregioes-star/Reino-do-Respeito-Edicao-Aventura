@@ -10,7 +10,7 @@
   PECA.forEach((n, i) => ARQ['p' + i] = 'pecas/' + n);
   const img = c => B + c + '.webp';
   const URL = {}; for (const k in ARQ) URL[k] = img(ARQ[k]);
-  /* Bomba e Catavento: só usam a imagem do Flow se o arquivo estiver listado em assets/img/especiais/lista.js; senão ficam com o desenho em código */
+  /* Bomba e Catavento: só usam a imagem se o arquivo estiver listado em assets/img/especiais/lista.js; senão ficam com o desenho em código */
   const ESP = root.RR_ESP_ARQUIVOS || [];
   if (!ESP.includes('bomba')) URL.tnt = A.URL_IC.tnt;
   if (!ESP.includes('catavento')) URL.spin = A.URL_IC.spin;
@@ -138,7 +138,7 @@
   const posCons = (sp, c) => { const esc = root.RRConst ? root.RRConst.escala(c) : 1, w = sp[2] * esc, h = w * AR * 130 / 120; return { l: sp[0] - w / 2, t: sp[1] - h * 118 / 130, w }; };
   const caminho = c => c === 'ponte' ? 'decor/ponte' : c.startsWith('decor/') ? c : 'predios/' + c;
   function ilha(i, I, built, h, comCeu, gente) {
-    const propria = (root.RR_ILHAS_PROPRIAS || []).includes(i + 1);   // arte nova feita no Flow (assets/img/ilhas/lista.js)
+    const propria = (root.RR_ILHAS_PROPRIAS || []).includes(i + 1);   // arte nova feita (assets/img/ilhas/lista.js)
     const matiz = !propria && I && I.matiz; if (!propria && I && I.art !== undefined) i = I.art; // ilhas da Parte 2 reutilizam a arte e as posições de uma ilha original
     const pecas = [];
     const nG = Math.min(maxGente(i), Math.max(0, gente | 0));

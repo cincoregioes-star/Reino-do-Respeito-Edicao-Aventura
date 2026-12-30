@@ -1,8 +1,8 @@
 # Construções douradas: 200 construções, uma por fase
 
-Ao vencer uma fase pela primeira vez, a construção daquele lugar se ergue sozinha no distrito (nada de tarefas ou compras). A última fase de cada distrito ergue a **Ponte Dourada** até o próximo. Os desenhos que vêm no jogo são em SVG; para trocar por arte do Google Flow, salve a imagem como `assets/img/construcoes/NNN.webp` (NNN = número da fase com 3 dígitos) e escreva o número em `assets/img/construcoes/lista.js`.
+Ao vencer uma fase pela primeira vez, a construção daquele lugar se ergue sozinha no distrito (nada de tarefas ou compras). A última fase de cada distrito ergue a **Ponte Dourada** até o próximo. Os desenhos que vêm no jogo são em SVG; para trocar por arte própria, salve a imagem como `assets/img/construcoes/NNN.webp` (NNN = número da fase com 3 dígitos) e escreva o número em `assets/img/construcoes/lista.js`.
 
-## Como gerar no Google Flow
+## Como gerar no gerador de imagens
 
 > **STYLE LOCK DOURADO:** stylized 3D animated feature-film look, glossy polished GOLD trim and golden roofs on cream stone walls, warm cinematic lighting, soft global illumination, rounded friendly shapes, rich saturated colors, tiny sparkles, clean children-friendly design, no text, no watermark, no logos.
 
@@ -13,7 +13,7 @@ Dicas: gere a mesma construção em 4 variações de cor de acento (vermelho, az
 
 ## Distrito 1 · Escola Horizonte Azul
 
-| Fase | Construção | Tipo | Prompt (Flow) |
+| Fase | Construção | Tipo | Prompt  |
 |---|---|---|---|
 | 1 | Biblioteca do Respeito | biblioteca | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a grand library with a golden pediment, tall columns and an open book emblem. Accent color: red. Square 600x650.` |
 | 2 | Salão da Amizade | cupula | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a columned hall topped by a big shiny golden dome with a star finial. Accent color: blue. Square 600x650.` |
@@ -24,7 +24,7 @@ Dicas: gere a mesma construção em 4 variações de cor de acento (vermelho, az
 
 ## Distrito 2 · Vila das Diferenças
 
-| Fase | Construção | Tipo | Prompt (Flow) |
+| Fase | Construção | Tipo | Prompt  |
 |---|---|---|---|
 | 7 | Torre do Sino da Diferença | torreSino | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a square bell tower with a big golden bell and a pointed golden roof. Accent color: green. Square 600x650.` |
 | 8 | Teatro do Acolhimento | teatro | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a small theater with a golden curved roof, red velvet curtains and a smiling mask emblem. Accent color: purple. Square 600x650.` |
@@ -35,7 +35,7 @@ Dicas: gere a mesma construção em 4 variações de cor de acento (vermelho, az
 
 ## Distrito 3 · Arena dos Esportes
 
-| Fase | Construção | Tipo | Prompt (Flow) |
+| Fase | Construção | Tipo | Prompt  |
 |---|---|---|---|
 | 13 | Moinho do Jogo Limpo | moinho | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a cute stone windmill with a golden dome and cream sails. Accent color: orange. Square 600x650.` |
 | 14 | Farol da Equipe | farol | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a red-and-white lighthouse with a golden lantern room and soft light beams. Accent color: teal. Square 600x650.` |
@@ -46,7 +46,7 @@ Dicas: gere a mesma construção em 4 variações de cor de acento (vermelho, az
 
 ## Distrito 4 · Cidade Digital
 
-| Fase | Construção | Tipo | Prompt (Flow) |
+| Fase | Construção | Tipo | Prompt  |
 |---|---|---|---|
 | 19 | Salão da Gentileza | cupula | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a columned hall topped by a big shiny golden dome with a star finial. Accent color: red. Square 600x650.` |
 | 20 | Arena do Perfil Seguro | arena | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a round open-air sports arena with arches, golden rim and waving banners. Accent color: blue. Square 600x650.` |
@@ -57,7 +57,7 @@ Dicas: gere a mesma construção em 4 variações de cor de acento (vermelho, az
 
 ## Distrito 5 · Torre dos Games
 
-| Fase | Construção | Tipo | Prompt (Flow) |
+| Fase | Construção | Tipo | Prompt  |
 |---|---|---|---|
 | 25 | Teatro da Privacidade | teatro | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a small theater with a golden curved roof, red velvet curtains and a smiling mask emblem. Accent color: green. Square 600x650.` |
 | 26 | Torre do Relógio da Senha Forte | relogio | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a slim clock tower with a round clock face and a golden cone roof. Accent color: purple. Square 600x650.` |
@@ -68,7 +68,7 @@ Dicas: gere a mesma construção em 4 variações de cor de acento (vermelho, az
 
 ## Distrito 6 · Vale da Empatia
 
-| Fase | Construção | Tipo | Prompt (Flow) |
+| Fase | Construção | Tipo | Prompt  |
 |---|---|---|---|
 | 31 | Farol da Escuta | farol | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a red-and-white lighthouse with a golden lantern room and soft light beams. Accent color: orange. Square 600x650.` |
 | 32 | Biblioteca do Cuidado | biblioteca | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a grand library with a golden pediment, tall columns and an open book emblem. Accent color: teal. Square 600x650.` |
@@ -79,7 +79,7 @@ Dicas: gere a mesma construção em 4 variações de cor de acento (vermelho, az
 
 ## Distrito 7 · Porto da Proteção
 
-| Fase | Construção | Tipo | Prompt (Flow) |
+| Fase | Construção | Tipo | Prompt  |
 |---|---|---|---|
 | 37 | Arena da Proteção | arena | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a round open-air sports arena with arches, golden rim and waving banners. Accent color: red. Square 600x650.` |
 | 38 | Torre do Sino da Família | torreSino | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a square bell tower with a big golden bell and a pointed golden roof. Accent color: blue. Square 600x650.` |
@@ -91,7 +91,7 @@ Dicas: gere a mesma construção em 4 variações de cor de acento (vermelho, az
 
 ## Distrito 8 · Castelo do Respeito
 
-| Fase | Construção | Tipo | Prompt (Flow) |
+| Fase | Construção | Tipo | Prompt  |
 |---|---|---|---|
 | 44 | Torre do Relógio da Paz | relogio | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a slim clock tower with a round clock face and a golden cone roof. Accent color: green. Square 600x650.` |
 | 45 | Moinho do Diálogo | moinho | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a cute stone windmill with a golden dome and cream sails. Accent color: purple. Square 600x650.` |
@@ -103,7 +103,7 @@ Dicas: gere a mesma construção em 4 variações de cor de acento (vermelho, az
 
 ## Distrito 9 · Ilha dos Vizinhos
 
-| Fase | Construção | Tipo | Prompt (Flow) |
+| Fase | Construção | Tipo | Prompt  |
 |---|---|---|---|
 | 51 | Biblioteca da Boa Vizinhança | biblioteca | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a grand library with a golden pediment, tall columns and an open book emblem. Accent color: orange. Square 600x650.` |
 | 52 | Salão do Bom Dia | cupula | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a columned hall topped by a big shiny golden dome with a star finial. Accent color: teal. Square 600x650.` |
@@ -118,7 +118,7 @@ Dicas: gere a mesma construção em 4 variações de cor de acento (vermelho, az
 
 ## Distrito 10 · Porto dos Mensageiros
 
-| Fase | Construção | Tipo | Prompt (Flow) |
+| Fase | Construção | Tipo | Prompt  |
 |---|---|---|---|
 | 61 | Torre do Sino da Mensagem Gentil | torreSino | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a square bell tower with a big golden bell and a pointed golden roof. Accent color: red. Square 600x650.` |
 | 62 | Teatro do Diálogo | teatro | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a small theater with a golden curved roof, red velvet curtains and a smiling mask emblem. Accent color: blue. Square 600x650.` |
@@ -133,7 +133,7 @@ Dicas: gere a mesma construção em 4 variações de cor de acento (vermelho, az
 
 ## Distrito 11 · Floresta da Escuta
 
-| Fase | Construção | Tipo | Prompt (Flow) |
+| Fase | Construção | Tipo | Prompt  |
 |---|---|---|---|
 | 71 | Moinho da Escuta | moinho | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a cute stone windmill with a golden dome and cream sails. Accent color: green. Square 600x650.` |
 | 72 | Farol do Silêncio Atento | farol | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a red-and-white lighthouse with a golden lantern room and soft light beams. Accent color: purple. Square 600x650.` |
@@ -148,7 +148,7 @@ Dicas: gere a mesma construção em 4 variações de cor de acento (vermelho, az
 
 ## Distrito 12 · Monte da Coragem
 
-| Fase | Construção | Tipo | Prompt (Flow) |
+| Fase | Construção | Tipo | Prompt  |
 |---|---|---|---|
 | 81 | Salão da Coragem | cupula | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a columned hall topped by a big shiny golden dome with a star finial. Accent color: orange. Square 600x650.` |
 | 82 | Arena da Denúncia | arena | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a round open-air sports arena with arches, golden rim and waving banners. Accent color: teal. Square 600x650.` |
@@ -163,7 +163,7 @@ Dicas: gere a mesma construção em 4 variações de cor de acento (vermelho, az
 
 ## Distrito 13 · Lago dos Espelhos
 
-| Fase | Construção | Tipo | Prompt (Flow) |
+| Fase | Construção | Tipo | Prompt  |
 |---|---|---|---|
 | 91 | Teatro da Autoestima | teatro | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a small theater with a golden curved roof, red velvet curtains and a smiling mask emblem. Accent color: red. Square 600x650.` |
 | 92 | Torre do Relógio do Espelho Gentil | relogio | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a slim clock tower with a round clock face and a golden cone roof. Accent color: blue. Square 600x650.` |
@@ -178,7 +178,7 @@ Dicas: gere a mesma construção em 4 variações de cor de acento (vermelho, az
 
 ## Distrito 14 · Ilha das Cores
 
-| Fase | Construção | Tipo | Prompt (Flow) |
+| Fase | Construção | Tipo | Prompt  |
 |---|---|---|---|
 | 101 | Farol da Diversidade | farol | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a red-and-white lighthouse with a golden lantern room and soft light beams. Accent color: green. Square 600x650.` |
 | 102 | Biblioteca das Cores | biblioteca | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a grand library with a golden pediment, tall columns and an open book emblem. Accent color: purple. Square 600x650.` |
@@ -193,7 +193,7 @@ Dicas: gere a mesma construção em 4 variações de cor de acento (vermelho, az
 
 ## Distrito 15 · Vila Acessível
 
-| Fase | Construção | Tipo | Prompt (Flow) |
+| Fase | Construção | Tipo | Prompt  |
 |---|---|---|---|
 | 111 | Arena da Inclusão | arena | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a round open-air sports arena with arches, golden rim and waving banners. Accent color: orange. Square 600x650.` |
 | 112 | Torre do Sino da Acessibilidade | torreSino | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a square bell tower with a big golden bell and a pointed golden roof. Accent color: teal. Square 600x650.` |
@@ -208,7 +208,7 @@ Dicas: gere a mesma construção em 4 variações de cor de acento (vermelho, az
 
 ## Distrito 16 · Campo da Igualdade
 
-| Fase | Construção | Tipo | Prompt (Flow) |
+| Fase | Construção | Tipo | Prompt  |
 |---|---|---|---|
 | 121 | Torre do Relógio da Igualdade | relogio | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a slim clock tower with a round clock face and a golden cone roof. Accent color: red. Square 600x650.` |
 | 122 | Moinho da Justiça | moinho | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a cute stone windmill with a golden dome and cream sails. Accent color: blue. Square 600x650.` |
@@ -223,7 +223,7 @@ Dicas: gere a mesma construção em 4 variações de cor de acento (vermelho, az
 
 ## Distrito 17 · Observatório da Verdade
 
-| Fase | Construção | Tipo | Prompt (Flow) |
+| Fase | Construção | Tipo | Prompt  |
 |---|---|---|---|
 | 131 | Biblioteca da Verdade | biblioteca | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a grand library with a golden pediment, tall columns and an open book emblem. Accent color: green. Square 600x650.` |
 | 132 | Salão da Checagem | cupula | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a columned hall topped by a big shiny golden dome with a star finial. Accent color: purple. Square 600x650.` |
@@ -238,7 +238,7 @@ Dicas: gere a mesma construção em 4 variações de cor de acento (vermelho, az
 
 ## Distrito 18 · Cidade da Privacidade
 
-| Fase | Construção | Tipo | Prompt (Flow) |
+| Fase | Construção | Tipo | Prompt  |
 |---|---|---|---|
 | 141 | Torre do Sino da Privacidade | torreSino | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a square bell tower with a big golden bell and a pointed golden roof. Accent color: orange. Square 600x650.` |
 | 142 | Teatro do Consentimento | teatro | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a small theater with a golden curved roof, red velvet curtains and a smiling mask emblem. Accent color: teal. Square 600x650.` |
@@ -253,7 +253,7 @@ Dicas: gere a mesma construção em 4 variações de cor de acento (vermelho, az
 
 ## Distrito 19 · Oficina da Reparação
 
-| Fase | Construção | Tipo | Prompt (Flow) |
+| Fase | Construção | Tipo | Prompt  |
 |---|---|---|---|
 | 151 | Moinho da Reparação | moinho | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a cute stone windmill with a golden dome and cream sails. Accent color: red. Square 600x650.` |
 | 152 | Farol do Perdão | farol | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a red-and-white lighthouse with a golden lantern room and soft light beams. Accent color: blue. Square 600x650.` |
@@ -268,7 +268,7 @@ Dicas: gere a mesma construção em 4 variações de cor de acento (vermelho, az
 
 ## Distrito 20 · Jardim das Emoções
 
-| Fase | Construção | Tipo | Prompt (Flow) |
+| Fase | Construção | Tipo | Prompt  |
 |---|---|---|---|
 | 161 | Salão das Emoções | cupula | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a columned hall topped by a big shiny golden dome with a star finial. Accent color: green. Square 600x650.` |
 | 162 | Arena do Abraço | arena | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a round open-air sports arena with arches, golden rim and waving banners. Accent color: purple. Square 600x650.` |
@@ -283,7 +283,7 @@ Dicas: gere a mesma construção em 4 variações de cor de acento (vermelho, az
 
 ## Distrito 21 · Arena do Fair Play
 
-| Fase | Construção | Tipo | Prompt (Flow) |
+| Fase | Construção | Tipo | Prompt  |
 |---|---|---|---|
 | 171 | Teatro do Jogo Limpo | teatro | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a small theater with a golden curved roof, red velvet curtains and a smiling mask emblem. Accent color: orange. Square 600x650.` |
 | 172 | Torre do Relógio da Torcida Amiga | relogio | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a slim clock tower with a round clock face and a golden cone roof. Accent color: teal. Square 600x650.` |
@@ -298,7 +298,7 @@ Dicas: gere a mesma construção em 4 variações de cor de acento (vermelho, az
 
 ## Distrito 22 · Palácio da Mediação
 
-| Fase | Construção | Tipo | Prompt (Flow) |
+| Fase | Construção | Tipo | Prompt  |
 |---|---|---|---|
 | 181 | Farol da Mediação | farol | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a red-and-white lighthouse with a golden lantern room and soft light beams. Accent color: red. Square 600x650.` |
 | 182 | Biblioteca do Acordo | biblioteca | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a grand library with a golden pediment, tall columns and an open book emblem. Accent color: blue. Square 600x650.` |
@@ -313,7 +313,7 @@ Dicas: gere a mesma construção em 4 variações de cor de acento (vermelho, az
 
 ## Distrito 23 · Cidadela da Paz
 
-| Fase | Construção | Tipo | Prompt (Flow) |
+| Fase | Construção | Tipo | Prompt  |
 |---|---|---|---|
 | 191 | Arena da Paz | arena | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a round open-air sports arena with arches, golden rim and waving banners. Accent color: green. Square 600x650.` |
 | 192 | Torre do Sino do Reino Unido | torreSino | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a square bell tower with a big golden bell and a pointed golden roof. Accent color: purple. Square 600x650.` |
@@ -326,7 +326,7 @@ Dicas: gere a mesma construção em 4 variações de cor de acento (vermelho, az
 | 199 | Portal da Esperança | arco | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a stone gate with a golden arch, flags on both sides and a star keystone. Accent color: orange. Square 600x650.` |
 | 200 | Cidadela da Paz | castelo | `STYLE LOCK DOURADO. Isolated game building, centered, 3/4 front view, soft ground shadow, transparent background: a small fairytale castle with three towers topped by golden cone roofs and flags. Accent color: teal. Square 600x650.` |
 
-## Personagens do Reino (fichas para o Flow)
+## Personagens do Reino (fichas)
 
 1. **Rei Benício**: `STYLE LOCK. Character sheet, three poses: kind elderly king, round friendly face, white beard, golden crown with ruby, red royal robe with white fur collar, warm smile, holds a golden scepter.`
 2. **Rainha Aurora**: `STYLE LOCK. Character sheet, three poses: elegant queen, brown hair in a high bun, small golden tiara with a blue gem, purple gown with golden necklace, gentle confident smile.`
